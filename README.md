@@ -1,59 +1,278 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CyberTrack RBAC - Incident Reporting System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A secure incident reporting system built with Laravel 12, featuring Role-Based Access Control (RBAC), JWT authentication, and real-time dashboard analytics.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Role-Based Access Control**: Super Admin, Admin, and User roles with specific permissions
+- **JWT Authentication**: Secure login with API token generation
+- **Dark Theme UI**: Modern dark theme with gradient accents
+- **Real-time Charts**: ApexCharts with auto-refresh every 2 minutes
+- **Incident Management**: Create, view, filter, and manage incidents
+- **User Management**: Create and manage users with roles and status
+- **Audit Logs**: Track all system activities
+- **Notifications**: Real-time notification system
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tech Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Framework**: Laravel 12
+- **Database**: MySQL
+- **Authentication**: JWT (laravel/tymon-jwt-auth)
+- **Authorization**: Spatie Laravel Permission
+- **Charts**: ApexCharts
+- **Frontend**: Blade Templates, Bootstrap 5, Bootstrap Icons
 
-## Learning Laravel
+## Prerequisites
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- PHP 8.2+
+- Composer
+- MySQL 8.0+
+- XAMPP/WAMP/MAMP (for local development)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Installation
 
-## Laravel Sponsors
+### 1. Clone the Repository
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+git clone <repository-url>
+cd "CyberTrack RBAC"
+```
 
-### Premium Partners
+### 2. Install Dependencies
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+composer install
+```
 
-## Contributing
+### 3. Environment Configuration
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Copy the `.env.example` file to `.env`:
 
-## Code of Conduct
+```bash
+cp .env.example .env
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Or create `.env` manually with the following configuration:
 
-## Security Vulnerabilities
+```env
+APP_NAME="CyberTrack RBAC"
+APP_ENV=local
+APP_KEY=
+APP_DEBUG=true
+APP_URL=http://localhost
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=cybertrack_rbac
+DB_USERNAME=root
+DB_PASSWORD=
+
+SESSION_DRIVER=database
+SESSION_LIFETIME=120
+
+JWT_SECRET=
+JWT_TTL=60
+```
+
+### 4. Generate Application Key
+
+```bash
+php artisan key:generate
+```
+
+### 5. Generate JWT Secret
+
+```bash
+php artisan jwt:secret
+```
+
+### 6. Create Database
+
+Log in to MySQL and create the database:
+
+```sql
+CREATE DATABASE cybertrack_rbac CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+Or via command line:
+
+```bash
+mysql -u root -p -e "CREATE DATABASE cybertrack_rbac CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+```
+
+### 7. Run Migrations
+
+```bash
+php artisan migrate
+```
+
+### 8. Seed the Database
+
+Run the seeders to create default roles and test users:
+
+```bash
+php artisan db:seed
+```
+
+### 9. Create Storage Link (Optional)
+
+```bash
+php artisan storage:link
+```
+
+## Default Login Credentials
+
+| Role       | Email                  | Password    |
+|------------|------------------------|-------------|
+| Super Admin| admin@system.com       | password123 |
+| Admin      | admin@default.com      | password123 |
+| User       | user@default.com       | password123 |
+
+## Running the Application
+
+### Start the Development Server
+
+```bash
+php artisan serve
+```
+
+The application will be available at `http://localhost:8000`
+
+### Using XAMPP
+
+1. Place the project in your XAMPP htdocs folder: `C:\xampp\htdocs\CyberTrack RBAC`
+2. Access via: `http://localhost/CyberTrack%20RBAC/public`
+
+## Useful Commands
+
+### Clear Cache & Config
+
+```bash
+php artisan config:clear
+php artisan cache:clear
+php artisan route:clear
+php artisan view:clear
+```
+
+### Re-cache Configuration
+
+```bash
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+```
+
+### Run Migrations Fresh
+
+```bash
+php artisan migrate:fresh
+php artisan migrate:fresh --seed
+```
+
+### Create New Seeder
+
+```bash
+php artisan make:seeder SeederName
+```
+
+### Run Specific Seeder
+
+```bash
+php artisan db:seed --class=SeederName
+```
+
+### List Routes
+
+```bash
+php artisan route:list
+```
+
+### Check Application Health
+
+```bash
+php artisan about
+```
+
+## Project Structure
+
+```
+CyberTrack RBAC/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── Auth/
+│   │   │   │   ├── LoginController.php
+│   │   │   │   └── RegisterController.php
+│   │   │   ├── Api/
+│   │   │   │   └── ChartController.php
+│   │   │   ├── AuditLogController.php
+│   │   │   ├── DashboardController.php
+│   │   │   ├── IncidentController.php
+│   │   │   ├── NotificationController.php
+│   │   │   └── UserController.php
+│   │   └── Middleware/
+│   │       └── ApiTokenAuth.php
+│   ├── Models/
+│   │   ├── User.php
+│   │   ├── Incident.php
+│   │   ├── AuditLog.php
+│   │   └── Notification.php
+│   └── Helpers/
+│       └── NotificationHelper.php
+├── config/
+│   ├── auth.php
+│   ├── jwt.php
+│   └── permission.php
+├── database/
+│   ├── migrations/
+│   └── seeders/
+├── resources/
+│   └── views/
+│       ├── layouts/
+│       ├── auth/
+│       ├── dashboard/
+│       ├── incidents/
+│       ├── users/
+│       ├── audit-logs/
+│       └── notifications/
+├── routes/
+│   ├── web.php
+│   └── api.php
+└── .env
+```
+
+## API Endpoints
+
+| Method | Endpoint                      | Description                |
+|--------|-------------------------------|----------------------------|
+| GET    | /api/charts/status            | Status distribution data   |
+| GET    | /api/charts/category          | Category distribution data |
+| GET    | /api/charts/stats             | Dashboard statistics       |
+
+## Troubleshooting
+
+### JWT Token Issues
+
+If you encounter JWT authentication issues:
+
+```bash
+php artisan jwt:secret --force
+```
+
+### Database Connection Issues
+
+Ensure your MySQL service is running and credentials in `.env` are correct.
+
+### Permission Errors
+
+For Linux/Mac:
+
+```bash
+chmod -R 775 storage bootstrap/cache
+chown -R www-data:www-data storage bootstrap/cache
+```
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is proprietary software. All rights reserved.
