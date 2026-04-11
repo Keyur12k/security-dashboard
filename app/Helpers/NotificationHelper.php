@@ -2,10 +2,9 @@
 
 namespace App\Helpers;
 
-use App\Models\Notification;
 use App\Models\Incident;
+use App\Models\Notification;
 use App\Models\User;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 class NotificationHelper
@@ -67,7 +66,7 @@ class NotificationHelper
         return $notification;
     }
 
-    public static function newIncidentReported(Incident $incident, User $reporter): Notification
+    public static function newIncidentReported(Incident $incident, User $reporter): array
     {
         $statusLabels = [
             'open' => 'Open',
@@ -108,15 +107,16 @@ class NotificationHelper
     public static function markAsRead(int $notificationId): bool
     {
         $notification = Notification::find($notificationId);
-        
-        if ($notification && !$notification->is_read) {
+
+        if ($notification && ! $notification->is_read) {
             $notification->update([
                 'is_read' => true,
                 'read_at' => now(),
             ]);
+
             return true;
         }
-        
+
         return false;
     }
 

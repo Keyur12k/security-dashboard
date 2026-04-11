@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -22,14 +22,7 @@
             overflow-x: hidden;
         }
         
-        #particles-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-        }
+        
         
         .login-container {
             position: relative;
@@ -50,18 +43,6 @@
             width: 100%;
             max-width: 440px;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            animation: fadeInUp 0.6s ease-out;
-        }
-        
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
         }
         
         .login-header {
@@ -367,7 +348,6 @@
     </style>
 </head>
 <body>
-    <canvas id="particles-canvas"></canvas>
     
     <div class="login-container">
         <div class="login-card">
@@ -378,6 +358,13 @@
                 <h1 class="login-title">Welcome Back</h1>
                 <p class="login-subtitle">Sign in to CyberTrack RBAC</p>
             </div>
+
+            @if(session('success'))
+                <div class="alert-success" role="alert" style="background: rgba(40, 167, 69, 0.15); border: 1px solid rgba(40, 167, 69, 0.4); border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; display: flex; align-items: center; gap: 14px;">
+                    <i class="bi bi-check-circle-fill" style="font-size: 22px; color: #28a745;"></i>
+                    <span style="color: #28a745; font-size: 14px;">{{ session('success') }}</span>
+                </div>
+            @endif
 
             @if($errors->any())
                 <div class="alert-error-new" role="alert">
@@ -392,20 +379,14 @@
             <form method="POST" action="{{ route("login") }}" id="loginForm">
                 @csrf
                 <div class="form-group">
-                    <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" value="{{ old("email") }}" placeholder="Email address" required autofocus>
+                    <input type="email" class="form-control" id="email" name="email" value="{{ old("email") }}" placeholder="Email address" required autofocus>
                     <i class="bi bi-envelope-fill input-icon"></i>
-                    @error('email')
-                        <div class="field-error"><i class="bi bi-exclamation-circle"></i> {{ $message }}</div>
-                    @enderror
                 </div>
 
                 <div class="form-group">
-                    <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password" placeholder="Password" required minlength="8" maxlength="20">
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Password" required minlength="8" maxlength="20">
                     <i class="bi bi-lock-fill input-icon"></i>
                     <i class="bi bi-eye-slash-fill password-toggle" id="togglePassword"></i>
-                    @error('password')
-                        <div class="field-error"><i class="bi bi-exclamation-circle"></i> {{ $message }}</div>
-                    @enderror
                 </div>
 
                 <div class="remember-me">
@@ -461,90 +442,6 @@
                 this.classList.add("is-invalid");
             }
         });
-
-        // Animated Particles
-        const canvas = document.getElementById("particles-canvas");
-        const ctx = canvas.getContext("2d");
-        let particles = [];
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-
-        window.addEventListener("resize", resizeCanvas);
-        resizeCanvas();
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2 + 1;
-                this.speedX = Math.random() * 0.5 - 0.25;
-                this.speedY = Math.random() * 0.5 - 0.25;
-                this.opacity = Math.random() * 0.5 + 0.2;
-            }
-
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-
-                if (this.x > canvas.width) this.x = 0;
-                if (this.x < 0) this.x = canvas.width;
-                if (this.y > canvas.height) this.y = 0;
-                if (this.y < 0) this.y = canvas.height;
-            }
-
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(0, 217, 255, ${this.opacity})`;
-                ctx.fill();
-            }
-        }
-
-        function initParticles() {
-            particles = [];
-            const particleCount = Math.min(100, Math.floor((canvas.width * canvas.height) / 15000));
-            for (let i = 0; i < particleCount; i++) {
-                particles.push(new Particle());
-            }
-        }
-
-        function connectParticles() {
-            const maxDistance = 150;
-            for (let i = 0; i < particles.length; i++) {
-                for (let j = i; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const distance = Math.sqrt(dx * dx + dy * dy);
-
-                    if (distance < maxDistance) {
-                        ctx.beginPath();
-                        ctx.strokeStyle = `rgba(0, 217, 255, ${0.15 - distance / 1000})`;
-                        ctx.lineWidth = 0.5;
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.stroke();
-                    }
-                }
-            }
-        }
-
-        function animate() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            
-            for (let particle of particles) {
-                particle.update();
-                particle.draw();
-            }
-            
-            connectParticles();
-            requestAnimationFrame(animate);
-        }
-
-        initParticles();
-        animate();
     </script>
 </body>
 </html>

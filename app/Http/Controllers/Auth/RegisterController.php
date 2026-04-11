@@ -6,34 +6,31 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Auth;
 
 class RegisterController extends Controller
 {
     public function showRegistrationForm()
     {
-        return view("auth.register");
+        return view('auth.register');
     }
 
     public function register(Request $request)
     {
         $request->validate([
-            "name" => "required|string|max:255",
-            "email" => "required|email|unique:users,email",
-            "password" => "required|string|min:8|max:20|confirmed",
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|string|min:8|max:20|confirmed',
         ]);
 
         $user = User::create([
-            "name" => $request->name,
-            "email" => $request->email,
-            "password" => Hash::make($request->password),
-            "status" => "active",
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+            'status' => 'active',
         ]);
 
-        $user->assignRole("user");
+        $user->assignRole('user');
 
-        Auth::login($user);
-
-        return redirect()->route("dashboard");
+        return redirect()->to('/login')->with('success', 'Registration successful! Please login.');
     }
 }

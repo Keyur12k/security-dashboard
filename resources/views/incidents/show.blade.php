@@ -3,8 +3,12 @@
 @section("page_title", "Incident Details")
 
 @section("content")
+@php
+    $backRoute = auth()->user()->hasAnyRole(['admin', 'super_admin']) ? 'admin.incidents.index' : 'incidents.index';
+@endphp
+
 <div class="page-header">
-    <a href="{{ route("incidents.index") }}" class="back-btn">
+    <a href="{{ route($backRoute) }}" class="back-btn">
         <i class="bi bi-arrow-left"></i> Back to Incidents
     </a>
 </div>
