@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->string('auditable_type');
             $table->unsignedBigInteger('auditable_id');
-            $table->enum('action', ['created', 'updated', 'deleted']);
+            $table->string('action', 50);
             $table->json('old_values')->nullable();
             $table->json('new_values')->nullable();
             $table->string('ip_address', 45);

@@ -86,6 +86,7 @@
                         <th>ID</th>
                         <th>Title</th>
                         <th>Reporter</th>
+                        <th>Assigned To</th>
                         <th>Category</th>
                         <th>Priority</th>
                         <th>Status</th>
@@ -102,6 +103,14 @@
                             <td class="reporter-cell">
                                 <span class="reporter-avatar">{{ substr($incident->reporter->name ?? 'N', 0, 1) }}</span>
                                 <span>{{ $incident->reporter->name ?? 'N/A' }}</span>
+                            </td>
+                            <td class="assignee-cell">
+                                @if($incident->assignee)
+                                    <span class="assignee-avatar">{{ substr($incident->assignee->name ?? 'A', 0, 1) }}</span>
+                                    <span>{{ $incident->assignee->name ?? 'N/A' }}</span>
+                                @else
+                                    <span class="unassigned">Unassigned</span>
+                                @endif
                             </td>
                             <td><span class="badge-category">{{ ucfirst(str_replace("_", " ", $incident->category)) }}</span></td>
                             <td>
@@ -126,59 +135,15 @@
                             <td class="date-cell">{{ $incident->created_at->format("M d, Y") }}</td>
                             <td>
                                 <div class="action-buttons">
-                                    <button type="button" class="btn-action btn-assign" data-bs-toggle="modal" data-bs-target="#assignModal{{ $incident->id }}">
-                                        <i class="bi bi-person-plus"></i>
-                                    </button>
-                                    <a href="{{ route("incidents.show", $incident) }}" class="btn-action btn-view">
+                                    <a href="{{ url('/admin/incidents/' . $incident->id) }}" class="btn-action btn-view">
                                         <i class="bi bi-eye"></i>
                                     </a>
                                 </div>
                             </td>
                         </tr>
-                        
-                        <div class="modal fade" id="assignModal{{ $incident->id }}" tabindex="-1">
-                            <div class="modal-dialog modal-dialog-centered">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title"><i class="bi bi-person-plus me-2"></i>Assign Incident</h5>
-                                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                                    </div>
-                                    <form method="POST" action="{{ route("admin.incidents.update", $incident) }}">
-                                        @csrf
-                                        @method("PUT")
-                                        <div class="modal-body">
-                                            <div class="form-group-modern">
-                                                <label>Status</label>
-                                                <select name="status" class="form-control-modern">
-                                                    <option value="open" {{ $incident->status == "open" ? "selected" : "" }}>Open</option>
-                                                    <option value="in_progress" {{ $incident->status == "in_progress" ? "selected" : "" }}>In Progress</option>
-                                                    <option value="resolved" {{ $incident->status == "resolved" ? "selected" : "" }}>Resolved</option>
-                                                    <option value="closed" {{ $incident->status == "closed" ? "selected" : "" }}>Closed</option>
-                                                </select>
-                                            </div>
-                                            <div class="form-group-modern">
-                                                <label>Assign To</label>
-                                                <select name="assigned_to" class="form-control-modern">
-                                                    <option value="">Unassigned</option>
-                                                    @foreach($admins as $admin)
-                                                        <option value="{{ $admin->id }}" {{ $incident->assigned_to == $admin->id ? "selected" : "" }}>
-                                                            {{ $admin->name }}
-                                                        </option>
-                                                    @endforeach
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn-cancel" data-bs-dismiss="modal">Cancel</button>
-                                            <button type="submit" class="btn-submit"><i class="bi bi-check"></i> Update</button>
-                                        </div>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
                     @empty
                         <tr>
-                            <td colspan="9" class="text-center py-5">
+                            <td colspan="10" class="text-center py-5">
                                 <div class="empty-state">
                                     <i class="bi bi-inbox"></i>
                                     <p>No incidents found</p>
@@ -382,8 +347,9 @@ input[type="date"].filter-select::-webkit-calendar-picker-indicator { filter: in
 .table-modern input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; }
 .id-cell { font-family: monospace; color: rgba(255,255,255,0.4); }
 .title-cell { font-weight: 500; }
-.reporter-cell { display: flex; align-items: center; gap: 10px; }
-.reporter-avatar { width: 32px; height: 32px; background: linear-gradient(135deg, #00d9ff 0%, #00ff88 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #0f0f23; }
+.assignee-cell { display: flex; align-items: center; gap: 10px; }
+.assignee-avatar { width: 32px; height: 32px; background: linear-gradient(135deg, #ff9f43 0%, #ff6b35 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #0f0f23; }
+.unassigned { color: rgba(255,255,255,0.4); font-style: italic; }
 .date-cell { color: rgba(255,255,255,0.5); font-size: 13px; white-space: nowrap; }
 .status-select { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 8px 12px; color: #ffffff; font-size: 13px; cursor: pointer; }
 .status-select:focus { outline: none; border-color: #00d9ff; }
